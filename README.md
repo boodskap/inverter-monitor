@@ -346,6 +346,12 @@ The monitor watches nothing while the pack is out. A second pack avoids that gap
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the inverter and battery monitor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 270 x 270 x 90 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 This is a proof of concept. A company that takes it further should at least do this:
@@ -382,6 +388,7 @@ This list comes from general knowledge of such products. It is a start for that 
 | [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
