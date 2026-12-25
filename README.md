@@ -85,7 +85,7 @@ About **₹3,100** for one monitor, before delivery. Prices were on Indian shops
 | 2 × 220 kΩ and 1 × 33 kΩ metal film resistors, 1%; 10 kΩ, 4.7 kΩ; 1N4148 diode; 100 nF capacitor; a piece of perfboard | 40 (est.) |
 | Active buzzer board, 3.3 to 5 V ([Robocraze](https://robocraze.com/products/active-buzzer-module)) | 25 |
 | LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
-| TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
+| TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | M2.5 × 8 mm screws: 5 pan head (pack, cable bar), 4 countersunk (lid). 4 pan head wall screws, 4 mm thick, with plugs | 40 (est.) |
 | About 90 g of PETG or ASA filament | 100 (est.) |
