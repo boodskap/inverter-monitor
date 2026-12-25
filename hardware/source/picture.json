@@ -1,0 +1,5 @@
+{"model":"model.json","out":"out",
+ "looks":{"pack":"blue","cover":"blue","cell":"lipo","charger":"board","radio":"xiao_radio","buzzer":"black","sense_board":"pcb","cable_bar":"teal","probe_holder":"teal","probe":"steel"},
+ "exploded":{"rows":["lid","pack",["charger","cell"],"cover",["cable_bar"],["sense_board","buzzer","radio"],"case",["probe","probe_holder"]],
+  "shift":{"probe":[60,62,0],"probe_holder":[-30,62,0],"radio":[10,0,0],"sense_board":[-6,12,0],"buzzer":[-6,-4,0]},
+  "labels":{"lid":["Lid","printed"],"pack":["Pack shell","printed, snaps out"],"cell":["LiPo battery","103450, 1800 mAh","r"],"charger":["Charger board","TP4056, USB-C"],"cover":["Pack cover","printed, holds the contacts"],"cable_bar":["Cable bar","printed, grips both cables"],"sense_board":["Sense board","33 k, 10 k, 1N4148, 100 nF"],"buzzer":["Buzzer board","3.3 to 5 V, active"],"radio":["XIAO nRF52840 + LoRa","Wio-SX1262, 865 MHz"],"case":["Case","printed, four wall screws"],"probe":["Temperature probe","DS18B20, 3 m cable"],"probe_holder":["Probe holder","printed, covers the steel"]}}}
