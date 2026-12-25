@@ -95,6 +95,9 @@ Do not replace the blade fuses with small glass fuses. Many are not made to brea
 
 ## Printing
 
+> [!WARNING]
+> **Do not print the case, the pack shell and the pack cover yet.** The holes for the cover's screws in the pack shell are too shallow. These parts are shared with other sensors, and a corrected version is on its way.
+
 > [!TIP]
 > Measure the spring contacts, the charger board, the battery cell and your cables before you print. Their sellers do not state every size. If yours differ, change `contact_l`, `contact_w` and `cable_d` in [`case.part.txt`](hardware/source/case.part.txt), `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt) and `probe_d` in [`probe_holder.part.txt`](hardware/source/probe_holder.part.txt). The pack is made for a cell of 50 × 34 × 10 mm and leaves room above it, because these cells swell a little with age. Do not press in a larger one.
 
