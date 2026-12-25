@@ -31,7 +31,11 @@ part "Lid" {
     plus_a = rect(3.6 mm, 1.1 mm, center: [25.4 mm, 62 mm])
     plus_b = rect(1.1 mm, 3.6 mm, center: [25.4 mm, 62 mm])
   }
-  sign = cut(sign_plan, depth: 0.6 mm)
+  sign = cut(sign_plan, depth: 0.4 mm)
+  // Room over the radio's pin tips, when it sits on the circuit board
+  sketch relief_plan on xy(22.4 mm) { relief = rect(21 mm, 24 mm, center: [20 mm, 57.5 mm], corner: 1 mm) }
+  relief = cut(relief_plan, depth: 2 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(plate.bottom, at: [0, 50 mm])
+  // why: face down, so that the hollow for the radio needs no supports
+  frame print_bed = place(plate.top, at: [0, 50 mm])
 }

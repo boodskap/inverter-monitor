@@ -63,8 +63,8 @@ part "Case" {
   }
   bars = extrude(bars_plan, 6 mm)
   // Thicker floor round the wall screws
-  sketch pads_plan on pack_bay.floor { pads = rect(49.7 mm, 16 mm, center: [10.75 mm, 19.6 mm]) }
-  pads = extrude(pads_plan, 1.6 mm)
+  sketch pads_plan on pack_bay.floor { pads = rect(51.5 mm, 24 mm, center: [11.25 mm, 19.6 mm]) }
+  pads = extrude(pads_plan, 2 mm)
   // Tower that the case's half of the contacts is glued into, with a way out for its wires
   sketch tower_plan on pack_bay.floor { block = rect(contact_l + 4 mm, contact_w + 4 mm, center: [-28 mm, 16 mm]) }
   tower = extrude(tower_plan, 5.6 mm)
@@ -108,15 +108,15 @@ part "Case" {
   sketch grooves_plan on xz(11 mm - inner_y) { grooves = repeat(circle(d: cable_d), at: [[cable_1, cable_z], [cable_2, cable_z]]) }
   cable_grooves = cut(grooves_plan, depth: 11 mm)
   bar_pilots = hole(cable_rest.top, at: [[-26 mm, inner_y - 3.7 mm], [6 mm, inner_y - 3.7 mm]], d: 2.1 mm, depth: 5.5 mm)
-  // Two rails that keep the soldered side of the sense board off the floor
-  sketch rails_plan on electronics_bay.floor {
-    a = rect(30 mm, 2 mm, center: [-12.8 mm, 61 mm])
-    b = rect(30 mm, 2 mm, center: [-12.8 mm, 73 mm])
-  }
-  board_rails = extrude(rails_plan, 2 mm)
+  // Four posts for the circuit board, with M2 x 5 mm screws. The board lies 2.5 mm above the floor.
+  // Hand-wired boards lie on foam tape, level with these posts.
+  let board_screws = [[26.5 mm, 43.9 mm], [-21 mm, 43.9 mm], [26.5 mm, 72.2 mm], [-27 mm, 72.2 mm]]
+  sketch board_posts_plan on electronics_bay.floor { posts = repeat(circle(d: 5 mm), at: board_screws) }
+  board_posts = extrude(board_posts_plan, 3.7 mm)
+  board_pilots = hole(board_posts.top, at: board_screws, d: 1.6 mm, depth: 3.8 mm)
 
   frame bar_seat = place(cable_rest.top, at: [-10 mm, inner_y - 3.7 mm])
-  frame board_seat = place(origin: [-12.8 mm, 67.2 mm, 4 mm], z: [0, 0, 1])
+  frame board_seat = place(origin: [-12.8 mm, 66.8 mm, 5.8 mm], z: [0, 0, 1])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(body.bottom, at: [0, 0])
 }

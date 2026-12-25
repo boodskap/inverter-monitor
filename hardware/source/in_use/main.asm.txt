@@ -22,11 +22,11 @@ assembly "Inverter battery monitor" {
   joint cover_on = fixed(pack.home, cover.home, same_way: true)
   joint cell_in = fixed(pack.cell_seat, cell.foot)
   joint charger_in = fixed(pack.board_seat, charger.foot)
-  frame radio_at = place(origin: [17.4 mm, 60 mm, 3.4 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [17.4 mm, 58.2 mm, 3.4 mm], z: [0, 0, 1])
   joint radio_in = fixed(radio_at, radio.foot)
   joint board_in = fixed(case.board_seat, sense_board.foot)
   // The buzzer board lies under the slots in the lid
-  frame buzzer_at = place(origin: [-12.8 mm, 51.5 mm, 3.4 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame buzzer_at = place(origin: [-12.8 mm, 51.2 mm, 5.8 mm], z: [0, 0, 1], x: [0, 1, 0])
   joint buzzer_in = fixed(buzzer_at, buzzer.foot)
   // The bar rests on the cables, a hair above the block
   joint bar_on = fixed(case.bar_seat, cable_bar.middle)

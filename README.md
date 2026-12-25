@@ -87,7 +87,7 @@ About **₹3,100** for one monitor, before delivery. Prices were on Indian shops
 | LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
-| M2.5 × 8 mm screws: 5 pan head (pack, cable bar), 4 countersunk (lid). 4 wall screws up to 4 mm thick, with plugs | 40 (est.) |
+| M2.5 × 8 mm screws: 5 pan head (pack, cable bar), 4 countersunk (lid). 4 pan head wall screws, 4 mm thick, with plugs | 40 (est.) |
 | About 90 g of PETG or ASA filament | 100 (est.) |
 | Wire, heat-shrink tube, foam and mounting tape, cable ties, epoxy | 170 (est.) |
 
@@ -95,13 +95,10 @@ Do not replace the blade fuses with small glass fuses. Many are not made to brea
 
 ## Printing
 
-> [!WARNING]
-> **Do not print the case, the pack shell and the pack cover yet.** The holes for the cover's screws in the pack shell are too shallow. These parts are shared with other sensors, and a corrected version is on its way.
-
 > [!TIP]
 > Measure the spring contacts, the charger board, the battery cell and your cables before you print. Their sellers do not state every size. If yours differ, change `contact_l`, `contact_w` and `cable_d` in [`case.part.txt`](hardware/source/case.part.txt), `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt) and `probe_d` in [`probe_holder.part.txt`](hardware/source/probe_holder.part.txt). The pack is made for a cell of 50 × 34 × 10 mm and leaves room above it, because these cells swell a little with age. Do not press in a larger one.
 
-Use PETG or ASA and 0.2 mm layers. Do not use PLA, because the charger gets warm and the latch bends often. The files already lie the right way up.
+Use PETG or ASA and 0.2 mm layers. Do not use PLA, because the charger gets warm and the latch bends often. The files already lie the right way up: the lid prints with its outside on the bed. Nothing needs supports.
 
 | File in [`hardware/stl`](hardware/stl) | Copies | Walls | Infill |
 |---|---|---|---|
@@ -113,7 +110,9 @@ Use PETG or ASA and 0.2 mm layers. Do not use PLA, because the charger gets warm
 
 [`inverter_monitor_plate.3mf`](hardware/inverter_monitor_plate.3mf) holds the parts together with these settings, and [`inverter_monitor.step`](hardware/inverter_monitor.step) is for changing them in a CAD program.
 
-The case's settings matter. **In a computer simulation** at 40 °C, a case printed like this and held by all four wall screws carried a brief 60 N (6 kg) pull on the cables 4.4 times over, and a 50 N tug away from the wall 2.2 times over. With two or three screws it fell short. These are estimates and not physical tests.
+The case's settings matter. **In a computer simulation** at 40 °C, a case printed like this and held by all four wall screws carried a brief 60 N (6 kg) pull on the cables 3.7 times over, a 50 N tug on the cables away from the wall 2.2 times over, and a 20 N pull on the lid 8.9 times over. An earlier version with two or three screws fell short. These are estimates and not physical tests, and a poor print can break at about 35 N of such a tug.
+
+**Print one battery pack first and try its latch,** because its release was calculated and not tried.
 
 ## Wiring
 
@@ -164,6 +163,47 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 
 The resistors do **not** make the monitor safe on a battery that is connected to the mains.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+This board replaces the wiring inside the case: the sense board, the buzzer board and the loose resistors. The radio boards are the same bought ones, and the program does not change. **The fuses and the 220 kΩ resistors stay in the leads, at the battery's terminals.** The hand wiring above is the other way to build the monitor.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+| In [`hardware/pcb`](hardware/pcb) | For |
+|---|---|
+| `inverter_monitor.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | Changing the board in KiCad 9 |
+| [`inverter_monitor_gerbers.zip`](hardware/pcb/fabrication/inverter_monitor_gerbers.zip) | The board maker. Order 2 layers, 1.6 mm, lead-free finish |
+| [`inverter_monitor_parts_list.csv`](hardware/pcb/fabrication/inverter_monitor_parts_list.csv), [`inverter_monitor_placement.csv`](hardware/pcb/fabrication/inverter_monitor_placement.csv) | Having the small parts fitted. Choose the shop's part numbers yourself, and check each part's direction in the maker's preview |
+| [`inverter_monitor_schematic.pdf`](hardware/pcb/fabrication/inverter_monitor_schematic.pdf), [`inverter_monitor_assembly_drawing.pdf`](hardware/pcb/fabrication/inverter_monitor_assembly_drawing.pdf) | Building and reviewing |
+
+What is different from the hand wiring:
+
+- **You don't cut the D0 pin.** The board doesn't join D0 to the radio board. Never plug the radio board straight onto the XIAO when you use this board.
+- A transistor switches a bare 3 V buzzer. Its pin is still on when LOW.
+- A MOSFET protects the XIAO against a reversed lithium cell. Check the polarity with a meter all the same.
+
+| Plug | Type | For |
+|---|---|---|
+| BATTERY, LIPO | JST PH, 2 pins | The monitor's own battery pack, from the spring contacts in the case |
+| LEADS | JST XH, 2 pins | The two-core cable from the **fused** leads. Never connect it without the fuses and the 220 kΩ resistors |
+| PROBE | JST XH, 3 pins | The temperature probe: 3V, D (data), G (ground) |
+
+**Assembly:**
+
+1. Solder the small parts, or have the board maker do it, and then the buzzer and the sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on with these wires through the two inner holes. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them short.
+3. Solder two rows of 7 pins for the radio board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Give it power from USB first, without the lithium cell and with nothing on LEADS. Load the program. Then take USB off, check the pack's polarity with a meter, and plug it in.
+6. Cut all soldered pins under the board to 2 mm or less. Lay the board on the case's four posts and hold it with four **M2 × 5 mm** screws. Longer ones can come through the floor. The two wall screw holes stay free beside it.
+
+The plugs' crimped ends have to be on the cables before the leads go anywhere near the battery. The computer found no part of the board in the way in the case. The heights of the radio board's socket (8.5 mm) and pins are our estimates, and leave about 1 mm under the lid, so measure a kit before you order boards. Also compare the buzzer's pin spacing (7.6 mm) and the SS8550's pin order (1 base, 2 emitter, 3 collector) with the parts you buy.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C, **before the leads go anywhere near a battery**. **Fit the antenna before you power the radio.**
@@ -189,8 +229,8 @@ Finish all the soldering before the LiPo cell goes in.
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Bring the two-core cable in through the hole marked BATT and the probe's cable through TEMP. Lay them in the grooves, and screw the cable bar down on them until neither can be pulled through.
-3. Cut the D0 pin and check it as described under [Wiring](#wiring). Solder everything as in the wiring diagram and insulate every joint. Stick in the buzzer board under the lid's slots, then the sense board and the radio, with foam tape. Keep the antenna flat along a side wall.
-4. Leave the four screw holes in the floor free: two are in this part of the case, and two under the pack.
+3. With the circuit board, follow [its assembly steps](#circuit-board) instead of this one. By hand: cut the D0 pin and check it as described under [Wiring](#wiring). Solder everything as in the wiring diagram and insulate every joint. Stick the radio to the floor with foam tape. Lay the buzzer board, under the lid's slots, and the sense board level with the tops of the posts, on foam tape about 3 mm thick that does not conduct. Keep the antenna flat along a side wall.
+4. Leave the four wall screw holes in the floor free: two are in this part of the case, and two under the pack.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 7. Push the probe into its holder until no steel shows, and put a cable tie round the cable in the holder's window.
@@ -318,7 +358,7 @@ This is a proof of concept. A company that takes it further should at least do t
 - Try the warning limits on real tubular, flooded and sealed batteries over some months.
 
 **Improve**
-- Replace the hand-made leads with a molded fused cable, and the perfboard with a circuit board that has the resistors spread over several parts, surge protection and coating against acid mist.
+- Replace the hand-made leads with a molded fused cable, and make one circuit board with its own certified radio module, surge protection and coating against acid mist.
 - Measure the middle of a 24 V pair, and make a version for 48 V with fuses rated for its charging voltage.
 - Correct the charging limits for temperature, and estimate the charge left from voltage, load and time.
 - Remind people to top up the water, which these batteries need most.
@@ -339,7 +379,7 @@ This list comes from general knowledge of such products. It is a start for that 
 |---|---|
 | [`firmware/inverter_monitor`](firmware/inverter_monitor) | The program. `inverter_monitor.ino` and `battery_logic.h` are about batteries. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
