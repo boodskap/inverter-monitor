@@ -62,6 +62,9 @@ part "Case" {
     c = rect(2 mm, 39.4 mm, center: [36.5 mm, 19.6 mm])
   }
   bars = extrude(bars_plan, 6 mm)
+  // Room for the heads of two of the pack cover's screws, which would otherwise sit on the last bar
+  sketch heads_plan on xy(8 mm) { heads = repeat(circle(d: 7 mm), at: [[35.6 mm, 4.6 mm], [35.6 mm, 34.6 mm]]) }
+  head_room = cut(heads_plan, depth: 2.6 mm)
   // Thicker floor round the wall screws
   sketch pads_plan on pack_bay.floor { pads = rect(51.5 mm, 24 mm, center: [11.25 mm, 19.6 mm]) }
   pads = extrude(pads_plan, 2 mm)
