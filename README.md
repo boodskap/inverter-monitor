@@ -8,6 +8,10 @@ A battery monitor for the big lead-acid battery of a home inverter, which you ca
 
 The case is 83 × 90 × 24 mm. The two cables, which leave the far side, are not drawn.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a first prototype. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards or on a real battery yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -169,9 +173,7 @@ The resistors do **not** make the monitor safe on a battery that is connected to
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#inverter-battery-monitor).
 
 This board replaces the wiring inside the case: the sense board, the buzzer board and the loose resistors. The radio boards are the same bought ones, and the program does not change. **The fuses and the 220 kΩ resistors stay in the leads, at the battery's terminals.** The hand wiring above is the other way to build the monitor.
 
